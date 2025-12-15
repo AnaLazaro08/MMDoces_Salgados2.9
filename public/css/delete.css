@@ -1,0 +1,87 @@
+/*
+Arquivo: delete.css
+Descrição: Estilos para a página de exclusão de itens do sistema MDoces_Salgados.
+Cada bloco está documentado para facilitar manutenção e entendimento.
+*/
+
+/* ===== Estilo da Página de Exclusão (Delete) ===== */
+body {
+    background-color: #f8dc6d;
+    /* Mantido o fundo escuro para contraste */
+    color: #fff;
+}
+
+/* ===== Títulos ===== */
+h2,
+h3.well {
+    color: #FF6600;
+    /* Laranja vivo */
+}
+
+/* ===== Badge de Destaque ===== */
+.badge {
+    background-color: #CC0000;
+    /* Vermelho */
+    color: #fff;
+}
+
+/* ===== Card Principal ===== */
+.card {
+    background-color: #f8dc6d;
+    /* Mantido o fundo escuro para contraste */
+    border: 1px solid #FF9900;
+    /* Laranja normal */
+}
+
+.card-header {
+    background-color: #f8dc6d;
+    /* Mantido o fundo escuro para contraste */
+    border-bottom: 1px solid #FF9900;
+    /* Laranja normal */
+}
+
+/* ===== Alerta de Exclusão ===== */
+.alert-danger {
+    background-color: #CC0000;
+    /* Vermelho */
+    color: #fff;
+    border: 1px solid #FF6600;
+    /* Laranja vivo */
+}
+
+.alert-danger h4 {
+    color: #fff;
+}
+
+/* ===== Ações do Formulário (Botões) ===== */
+.form-actions {
+    display: flex;
+    gap: 15px;
+}
+
+/* ===== Botão de Excluir ===== */
+.btn-danger {
+    background-color: #CC0000;
+    /* Vermelho */
+    border: none;
+    color: #fff;
+}
+
+.btn-danger:hover {
+    background-color: #FF9900;
+    /* Laranja vivo */
+}
+
+/* ===== Botão de Cancelar ===== */
+.btn-primary {
+    background-color: #FF9900;
+    /* Laranja normal */
+    border: none;
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background-color: #CC0000;
+    /* Laranja mais claro */
+    color: #fff;
+}

@@ -1,0 +1,54 @@
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tela de Login</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/login.css" />
+</head>
+<body>
+    <!-- Ícone de casinha no canto superior esquerdo -->
+    <a href="/" class="icon-home">
+        <i class="fas fa-home"></i>
+    </a>
+
+        <div class="container">
+                <!-- Formulário de login: envia email e senha para POST /login -->
+                <h2>Login</h2>
+                <% if (typeof error !== 'undefined') { %>
+    <div class="alert alert-danger"><%= error %></div>
+<% } %>
+<form method="POST" action="/login">
+    <div class="input-group">
+        <label for="email">E-mail</label>
+        <input type="email" id="email" name="email" value="" required />
+    </div>
+    <div class="input-group">
+        <label for="password">Senha</label>
+        <input type="password" id="password" name="password" value="" required />
+    </div>
+    <button type="submit" class="submit-btn">Entrar</button>
+</form>
+
+        <!-- Botão para ir para a página de cadastro -->
+        <button onclick="irParaCadastro()" class="register-btn">Ainda não tem conta? Cadastrar</button>
+    </div>
+
+    <script>
+        //criar uma logica para admin e usuario comum
+
+        function redirecionarParaHome() {
+            // Aqui você adicionaria a lógica de autenticação real
+            // Se o login for bem-sucedido:
+            setTimeout(() => {
+                window.location.href = "/"; // Ajuste a rota para a página principal
+            }, 300);
+            return false; // Impede o envio real do formulário
+        }
+
+        function irParaCadastro() {
+            window.location.href = "/cadastro"; // Ajuste para a URL correta da sua página de cadastro
+        }
+    </script>
+</body>
+</html>

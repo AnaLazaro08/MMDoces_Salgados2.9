@@ -1,0 +1,189 @@
+/*
+Arquivo: PerfilStyle.css
+Descrição: Estilos para a página de perfil do usuário do sistema MDoces_Salgados.
+Cada bloco está documentado para facilitar manutenção e entendimento.
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Zalando+Sans+Expanded:ital,wght@0,200..900;1,200..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+
+
+.logo {
+  flex: 1;
+  margin-left: 20px;
+  min-width: 60px;
+}
+
+.menu {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 2;
+}
+
+.menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.menu li {
+  position: relative;
+}
+
+.menu a {
+  display: block;
+  padding: 12px 18px;
+  color: #ff0000;
+  text-decoration: none;
+  text-transform: uppercase;
+  font-weight: 500;
+  border-radius: 8px;
+  transition: background-color 0.3s, color 0.3s, box-shadow 0.3s;
+}
+
+.menu a:hover {
+    color: #CC0000;
+    background-color: #ff0000;
+    box-shadow: 0 2px 8px rgb(253, 0, 0);
+}
+
+
+/* Bloco de informacoes do Usuario */
+.perfil-container-simples {
+    max-width: 700px;
+    margin: 8vh auto; /* centraliza horizontalmente e dá espaçamento vertical maior */
+    padding: 25px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    border: 1px solid #f77423;
+    border-radius: 8px;
+    background-color: #fff8dd;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+}
+
+/* Cabeçalho */
+.perfil-header-simples {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.perfil-header-simples h1 {
+    font-size: 1.6em;
+    color: #000000;
+    margin-bottom: 5px;
+}
+
+.contato-info {
+    font-size: 0.9em;
+    color: #000000;
+    margin-bottom: 15px;
+}
+
+.btn-acao {
+    background-color: #ff0000cb;
+    color: #fff8dd;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s;
+    text-decoration: none;
+    
+}
+
+.btn-acao:hover {
+    background-color: #aa0505;
+}
+
+/* Resumo Rápido (Fatos) */
+.resumo-rapido h2, .historico-simples h2 {
+    font-size: 1.2em;
+    color: #8b4513; /* Marrom médio */
+    border-bottom: 1px solid #eee;
+    padding-bottom: 5px;
+    margin-bottom: 15px;
+}
+
+.fatos-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: space-between;
+}
+
+.fato {
+    flex: 1 1 45%; /* Duas colunas em telas maiores */
+    padding: 10px;
+    background-color: #f7f7f7;
+    border-radius: 4px;
+    font-size: 0.9em;
+}
+
+.fato strong {
+    display: block;
+    color: #333;
+    margin-bottom: 3px;
+}
+
+/* Histórico de Pedidos */
+.lista-pedidos {
+    list-style: none;
+    padding: 0;
+}
+
+.pedido-linha {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 0.9em;
+}
+
+.pedido-linha > span {
+    flex: 1; /* Distribui o espaço */
+    text-align: left;
+}
+
+.pedido-id {
+    font-weight: bold;
+    color: #4a2d0d;
+    flex: 0 0 60px; /* Largura fixa */
+}
+
+.pedido-status {
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.8em;
+    font-weight: 600;
+    text-align: center;
+    flex: 0 0 70px; /* Largura fixa */
+}
+
+.status-ok {
+    background-color: #e8f5e9; /* Verde claro */
+    color: #2e7d32; /* Verde escuro */
+}
+
+.status-cancel {
+    background-color: #ffebee; /* Vermelho claro */
+    color: #c62828; /* Vermelho escuro */
+}
+
+/* Responsividade simples */
+@media (max-width: 480px) {
+    .fatos-grid {
+        flex-direction: column;
+    }
+    .pedido-linha {
+        flex-wrap: wrap;
+    }
+    .pedido-desc {
+        flex: 1 1 100%;
+        margin-top: 5px;
+    }
+}

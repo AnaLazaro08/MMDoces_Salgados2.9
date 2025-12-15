@@ -1,0 +1,163 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Zalando+Sans+Expanded:wght@200..900&display=swap');
+
+/* ===== Fundo geral ===== */
+body {
+  background-color: #f8dc6db0 !important;
+  font-family: 'Zalando Sans Expanded', sans-serif;
+}
+
+
+.mb-2 { 
+    font-size: 25px !important;
+    color: #333 !important;
+    justify-self: center;
+}
+
+/* ===== Container ===== */
+.container {
+  max-width: 1400px;
+}
+
+/* ===== Card externo ===== */
+.card {
+  background: transparent;
+  border: none;
+}
+
+/* ===== Header ===== */
+.card-header {
+  background: transparent;
+  border-bottom: none;
+}
+
+.card-header h3 {
+  color: #f77423;
+  font-weight: 800;
+}
+
+/* ===== GRID de pedidos ===== */
+#ordersList {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  padding-top: 20px;
+}
+
+/* ===== Card do pedido (igual produto) ===== */
+.order-card {
+  background: #fff3cd;
+  border: 2px solid #f77423;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(247, 116, 35, 0.10);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.order-card:hover {
+  transform: translateY(-5px) scale(1.03);
+  box-shadow: 0 10px 20px rgba(247, 116, 35, 0.4);
+}
+
+/* ===== Conteúdo ===== */
+/* ===== Título do pedido ===== */
+.order-card h5 {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #f77423;
+  letter-spacing: 0.5px;
+}
+
+/* ===== Nome do cliente ===== */
+.order-card small {
+  font-family: 'Zalando Sans Expanded', sans-serif;
+  font-size: 14px;
+  color: #333;
+}
+/* ===== Lista de itens ===== */
+.order-items {
+  margin-top: 8px;
+  font-size: 14px;
+  font-family: 'Zalando Sans Expanded', sans-serif;
+  color: #333;
+}
+
+.order-items-list {
+  padding-left: 16px;
+  margin: 0;
+}
+
+.order-items-list li {
+  margin-bottom: 4px;
+  font-family: 'Zalando Sans Expanded', sans-serif;
+  font-size: 14px;
+  color: #333;
+}
+
+/* ===== Status ===== */
+.badge {
+  font-size: 13px;
+  padding: 6px 12px;
+  border-radius: 12px;
+}
+
+/* ===== Mini tabela ===== */
+.order-mini-table {
+  width: 100%;
+  margin-top: 10px;
+  font-size: 14px;
+  font-family: 'Zalando Sans Expanded', sans-serif;
+  color: #333;
+}
+
+.order-mini-table th {
+  text-align: left;
+  color: #f77423;
+  font-weight: 700;
+}
+
+.order-mini-table td {
+  text-align: right;
+  color: #333;
+  font-weight: 600;
+}
+
+/* ===== Select status ===== */
+form select.form-select {
+  margin-top: 10px;
+  border-radius: 8px;
+  border: 2px solid #f77423;
+  font-size: 14px;
+}
+
+form select.form-select:focus {
+  border-color: #CC0000;
+  box-shadow: none;
+}
+
+/* ===== Inputs do topo ===== */
+#searchInput,
+#statusFilter {
+  border-radius: 8px;
+  border: 2px solid #f77423;
+  font-size: 14px;
+}
+
+/* ===== Responsividade ===== */
+@media (max-width: 1200px) {
+  #ordersList {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 992px) {
+  #ordersList {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 576px) {
+  #ordersList {
+    grid-template-columns: 1fr;
+  }
+}

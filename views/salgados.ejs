@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Include Bootstrap Icons CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+  <link href='https://unpkg.com/boxicons@2.1.2/css/boxicons.min.css' rel='stylesheet'>
+  <link rel="stylesheet" href="/css/ProdutosStyle.css">
+  <title>M.M Doces & Salgados</title>
+</head>
+
+<body>
+
+  <%- include('partials/topo') %>
+
+    <%- include('partials/modalCarrinho') %>
+
+
+
+      <!-- mensagem -->
+
+      <div class="container my-5 mm-destaque-frase">
+        <h1 class="text-center mm-frase-principal">
+          Salgados
+        </h1>
+      </div>
+
+      <!-- fim da mensagem -->
+
+
+      <!-- começo dos cards fixos -->
+
+
+      <div class="container">
+        <div class="row produtos-container gx-4 gy-5 justify-content-center">
+
+          <div class="col-12 col-sm-6 col-md-4 col-lg-3 mb-4">
+            <div class="card-produto h-100 d-flex flex-column align-items-center">
+              <img src="/img/MiniHamburguer.jpg" alt="MiniHamburguer" class="card-img img-fluid" />
+              <h3 class="card-titulo">Mini Hamburguer</h3>
+              <p class="card-desc">Mini Hamburguer, valor unitário.</p>
+              <span class="card-preco">R$ 8,00</span>
+              <button class="btn-comprar"  data-id="01" data-name="Mini Hamburguer" data-price="8.00">
+                Comprar
+              </button>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6 col-md-4 col-lg-3 mb-4">
+            <div class="card-produto h-100 d-flex flex-column align-items-center">
+              <img src="/img/Salgado6.jpg" alt="Salgado" class="card-img img-fluid" />
+              <h3 class="card-titulo">Empada de frango</h3>
+              <p class="card-desc">
+                Empada recheada de Frango, valor unitário.
+              </p>
+              <span class="card-preco">R$ 8,00</span>
+              <button class="btn-comprar"  data-id="02" data-name="Empada de frango" data-price="8.00">
+                Comprar
+              </button>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6 col-md-4 col-lg-3 mb-4">
+            <div class="card-produto h-100 d-flex flex-column align-items-center">
+              <img src="/img/Quiche.jpg" alt="Quiche" class="card-img img-fluid" />
+              <h3 class="card-titulo">Quiche cremoso</h3>
+              <p class="card-desc">
+                Torta salgada com recheio cremoso de ovos e creme.
+              </p>
+              <span class="card-preco">R$ 4,00</span>
+              <button class="btn-comprar"  data-id="03" data-name="Quiche cremoso" data-price="4.00">
+                Comprar
+              </button>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6 col-md-4 col-lg-3 mb-4">
+            <div class="card-produto h-100 d-flex flex-column align-items-center">
+              <img src="/img/Salgados3.webp" alt="Salgado frito" class="card-img img-fluid" />
+              <h3 class="card-titulo">Mini salgado frito</h3>
+              <p class="card-desc">Mini salgado frito, diversificado, 50 unidades.</p>
+              <span class="card-preco">R$ 40,00</span>
+              <button class="btn-comprar"  data-id="04" data-name="Mini salgado frito" data-price="40.00">
+                Comprar
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- fim dos cards fixos -->
+
+
+
+
+
+
+      <!-- Cards de Produtos -->
+      <div class="container my-5">
+        <div class="d-flex justify-content-center flex-wrap gap-4">
+          <% produtos.forEach(produto=> { %>
+            <div class="card-produto">
+              <img src="<%= produto.imagem %>" alt="salgados" class="card-img">
+              <h3 class="card-titulo">
+                <%= produto.nome %>
+              </h3>
+              <p class="card-desc">
+                <%= produto.descricao %>
+              </p>
+              <span class="card-preco">R$ <%= produto.preco %></span>
+              <button class="btn-comprar" data-id="<%= produto.id %>" data-name="<%= produto.nome %>"
+                data-price="<%= produto.preco %>">
+                Comprar
+              </button>
+
+            </div>
+            <% }) %>
+        </div>
+      </div>
+      <!-- FIM DA SEÇÃO DE CARDS -->
+
+
+
+      </div>
+      </div>
+
+
+      <!-- FIM DA SEÇÃO DE CARDS -->
+
+
+      <!-- Footer -->
+      <%- include('partials/footer') %>
+
+
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+          crossorigin="anonymous"></script>
+
+
+
+
+</body>
+
+</html>

@@ -1,0 +1,39 @@
+/*
+Arquivo: footer.css
+Descrição: Estilos para o rodapé do sistema MDoces_Salgados.
+Cada bloco está documentado para facilitar manutenção e entendimento.
+*/
+
+/* CSS do FOOTER */
+.mm-footer {
+    font-family: 'Zalando Sans Expanded';
+    color: rgb(0, 255, 81);
+    width: 100%; /* Garante que o footer sempre ocupe toda a largura */
+}
+
+
+/* Títulos das colunas e destaque de Copyright */
+.mm-footer .text-warning {
+    color: #CC0000 !important; /* Seu Vermelho de Destaque */
+    font-weight: 700 !important;
+}
+
+
+/* Links (Início, Bolos, Contato) e Ícones */
+.mm-footer a {
+    color: #f8dc6db0 !important;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+
+/* Hover dos links e Ícones */
+.mm-footer a:hover {
+    color: white !important;
+}
+
+
+/* Hover dos Ícones de Redes Sociais */
+.mm-footer .list-inline-item a:hover {
+    color: #CC0000 !important;
+}

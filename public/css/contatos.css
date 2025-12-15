@@ -1,0 +1,54 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+
+
+
+
+/* === ESTILOS PERSONALIZADOS PARA CONTATOS === */
+
+
+.horario {
+  background-color: #fff3cd !important;
+  color: #d35400 !important;
+  border-left-color: #f77423 !important;
+}
+
+
+.contact-item a {
+  color: #f77423 !important;
+}
+.contact-item a:hover {
+  color: #CC0000 !important;
+  text-decoration: underline !important;
+}
+
+
+.icon {
+  color: #f77423 !important;
+}
+
+
+.form-control:focus,
+textarea:focus {
+  border-color: #f77423 !important;
+  box-shadow: 0 0 0 0.25rem rgba(247, 116, 35, 0.25) !important;
+}
+
+
+.btn {
+  background-color: #f77423 !important;
+  transition: all 0.3s ease !important;
+}
+
+
+.btn:hover {
+  background-color: #e65c00 !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 16px rgba(247, 116, 35, 0.4) !important;
+}
+
+
+.required {
+  color: #e74c3c !important;
+  font-weight: bold;
+}
+

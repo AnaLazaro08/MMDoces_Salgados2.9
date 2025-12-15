@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil</title>
+    <link rel="stylesheet" href="/css/PerfilStyle.css">
+      <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+  <link href='https://unpkg.com/boxicons@2.1.2/css/boxicons.min.css' rel='stylesheet'>
+</head>
+<body>
+      <!-- Menu Dropdown -->
+      
+    <!-- Inclui topo e modal do carrinho -->
+    <%- include('partials/topo') %>
+
+    <%- include('partials/modalCarrinho') %>
+
+
+    <!-- Bloco de informações do usuário: nome, contato e últimos pedidos -->
+<div class="perfil-container-simples">    
+    <header class="perfil-header-simples">
+        <h1><%= user && user.name ? user.name : 'Nome Completo do Cliente' %></h1>
+        <p class="contato-info">
+            <i class="icon-phone"></i> <%= user && user.phone ? user.phone : '(99) 99999-9999' %> | 
+            <i class="icon-email"></i> <%= user && user.email ? user.email : 'cliente@gmail.com' %>
+        </p>
+        <a href="/logout" class="btn-acao">Sair da Conta</a>
+    </header>
+
+    <hr>
+
+    <section class="historico-simples">
+        <h2>Últimos Pedidos</h2>
+        
+        <ul class="lista-pedidos">
+            <li class="pedido-linha">
+                <span class="pedido-id">#00125</span>
+                <span class="pedido-desc">Bolo Festa Morango (1.5kg)</span>
+                <span class="pedido-valor">R$ 125,50</span>
+                <span class="pedido-status status-ok">Entregue</span>
+            </li>
+             <li class="pedido-linha">
+                <span class="pedido-id">#00124</span>
+                <span class="pedido-desc">Bolo de Cenoura Pequeno</span>
+                <span class="pedido-valor">R$ 89,90</span>
+                <span class="pedido-status status-cancel">Cancelado</span>
+            </li>
+        </ul>
+    </section>
+</div>
+<!-- Fim bloco de informações do usuário -->
+
+</body>
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</html>

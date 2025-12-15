@@ -1,0 +1,133 @@
+/*
+Arquivo: cadastro.css
+Descrição: Estilos para a página de cadastro de usuários do sistema MDoces_Salgados.
+Cada bloco está documentado para facilitar manutenção e entendimento.
+*/
+
+/* ===== Estilo da Página de Cadastro ===== */
+body {
+    background-color: #f8dc6d;
+    /* Mantido o fundo escuro para contraste */
+    color: #fff;
+    font-family: Arial, sans-serif;
+    margin: 500;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    position: relative;
+    /* Para posicionar o ícone home */
+}
+
+/* ===== Container Principal ===== */
+.container {
+    background-color:  #f77423;
+    padding: 30px 40px;
+    border-radius: 8px;
+    box-shadow: 0 0 15px #FF6600;
+    width: 350px;
+}
+
+h2 {
+    color: #f8dc6d;
+    /* Laranja vivo */
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+/* ===== Grupo de Inputs ===== */
+.input-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    color: #f8dc6d;
+    /* Laranja vivo */
+    font-weight: bold;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+    width: 100%;
+    padding: 10px;
+    border: 1.5px solid #FF9900;
+    /* Laranja normal */
+    border-radius: 5px;
+    background-color: #f8dc6d5e;
+    /* Fundo do campo de formulário */
+    color: #fff;
+    font-size: 14px;
+    transition: border-color 0.3s ease;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus {
+    border-color: #f8dc6d;
+    /* Vermelho */
+    outline: none;
+}
+
+/* ===== Botão de Cadastro ===== */
+.submit-btn {
+    width: 100%;
+    padding: 12px 0;
+    background-color: #f8dc6d;
+    /* Vermelho */
+    border: none;
+    border-radius: 5px;
+    color: #FF9900;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.submit-btn:hover {
+    background-color: #b10101;
+     color: #fff;
+}
+
+/* ===== Ícone Home ===== */
+.icon-home {
+    color: #FF9900;
+    /* Laranja normal */
+    font-size: 21px;
+    text-decoration: none;
+    position: absolute;
+    top: 20px;
+    left: 20px;
+}
+
+.icon-home:hover {
+    color: #b10101;
+}
+
+/* ===== Botão de Login ===== */
+.login-btn {
+    width: 100%;
+    padding: 12px 0;
+    background-color: transparent;
+    border: 1.5px solid #f8dc6d;
+    /* Laranja normal */
+    border-radius: 5px;
+    color: #f8dc6d;
+    /* Laranja normal */
+    font-weight: bold;
+    font-size: 15px;
+    margin-top: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.login-btn:hover {
+    background-color: #b10101;
+    /* Laranja mais claro */
+    color: #fff;
+    border-color: #b10101;
+    /* Laranja mais claro */
+}

@@ -1,0 +1,196 @@
+<!-- INÍCIO Modal do Carrinho -->
+<div class="modal fade" id="cart-modal" tabindex="-1" aria-labelledby="cartModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="cartModalLabel">Carrinho de Compras</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body">
+        <div id="cart-items">
+          <!-- Os itens do carrinho serão inseridos dinamicamente via JS -->
+        </div>
+
+        <div id="cart-success" class="alert alert-success d-none" role="alert">
+          Compra finalizada com sucesso! Você será redirecionado em breve.
+        </div>
+        <!-- TOTAL -->
+        <div id="cart-total" class="mt-3 fw-bold">Total: R$ 0,00</div>
+
+        <!-- Opções de Retirada / Entrega -->
+        <div class="delivery-options mt-3 p-3 border rounded">
+          <h6 class="mb-2">Forma de Recebimento</h6>
+
+          <div class="form-check mb-2">
+            <input class="form-check-input" type="radio" name="deliveryOption" id="retirada" value="retirada" checked>
+            <label class="form-check-label" for="retirada">
+              <i class="bi bi-shop me-2"></i>Retirada na Loja
+            </label>
+          </div>
+
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="deliveryOption" id="entrega" value="entrega">
+            <label class="form-check-label" for="entrega">
+              <i class="bi bi-truck me-2"></i>Entrega em Casa
+            </label>
+          </div>
+
+          <div id="delivery-note" class="small text-muted mt-2">
+            Selecione uma opção. A entrega pode ter taxa adicional.          
+          </div>
+          <!-- INÍCIO: Campo de endereço (aparece só quando "Entrega em Casa" está selecionado) -->
+          <div id="delivery-address" class="mt-3 d-none">
+            <h6 class="mb-2">Endereço de Entrega</h6>
+            <div class="row g-2">
+              <div class="col-12">
+                <label for="addr-street" class="form-label small">Rua / Logradouro</label>
+                <input id="addr-street" type="text" class="form-control form-control-sm" placeholder="Ex: Rua das Flores" />
+              </div>
+              <div class="col-4">
+                <label for="addr-number" class="form-label small">Número</label>
+                <input id="addr-number" type="text" class="form-control form-control-sm" placeholder="123" oninput="this.value=this.value.replace(/\D/g,'')" inputmode="numeric" pattern="\\d*" />
+              </div>
+              <div class="col-8">
+                <label for="addr-complement" class="form-label small">Complemento</label>
+                <input id="addr-complement" type="text" class="form-control form-control-sm" placeholder="Apto, Bloco, referência (opcional)" />
+              </div>
+              <div class="col-8">
+                <label for="addr-city" class="form-label small">Cidade / Bairro</label>
+                <input id="addr-city" type="text" class="form-control form-control-sm" placeholder="Cidade / Bairro" />
+              </div>
+              <div class="col-4">
+                <label for="addr-zip" class="form-label small">CEP</label>
+                <input id="addr-zip" type="text" class="form-control form-control-sm" placeholder="00000000" oninput="this.value=this.value.replace(/\D/g,'')" inputmode="numeric" pattern="\\d*" maxlength="8" />
+              </div>
+            </div>
+            <div id="delivery-address-note" class="small text-muted mt-2">
+              Preencha o endereço para que possamos calcular taxa e entrega.
+            </div>
+          </div>
+          <!-- FIM: Campo de endereço -->
+        </div>
+
+        <!-- Seção de métodos de pagamento (cartão, débito, pix) -->
+        <div class="payment-methods mt-3">
+          <h6>Formas de Pagamento</h6>
+          <ul class="list-unstyled">
+            <!-- Crédito -->
+            <li>
+              <button class="btn w-100 text-start d-flex align-items-center justify-content-between"
+                data-bs-toggle="collapse" data-bs-target="#creditoCollapse" aria-expanded="false"
+                aria-controls="creditoCollapse" style="background: none; border: none; color: #333">
+                <span><i class="bi bi-credit-card me-2 text-warning"></i>Cartão
+                  de Crédito (até 12x)</span>
+                <i class="bi bi-chevron-down"></i>
+              </button>
+              <div class="collapse mt-2" id="creditoCollapse">
+                <div class="p-3 border rounded" style="background-color: #f1a75a">
+                  <div class="mb-2">
+                    <label class="form-label">Número do Cartão</label>
+                    <input type="text" class="form-control" placeholder="0000 0000 0000 0000"
+                      oninput="this.value=this.value.replace(/\D/g,'')" maxlength="16" inputmode="numeric" pattern="\\d*" />
+                  </div>
+                  <div class="mb-2">
+                    <label class="form-label">Nome no Cartão</label>
+                    <input type="text" class="form-control" placeholder="Nome completo" />
+                  </div>
+                  <div class="mb-2 d-flex gap-2">
+                    <div class="flex-fill">
+                      <label class="form-label">Validade</label>
+                      <input type="text" class="form-control" placeholder="MM/AA" />
+                    </div>
+                    <div class="flex-fill">
+                      <label class="form-label">CVV</label>
+                      <input type="text" class="form-control" placeholder="123"
+                        oninput="this.value=this.value.replace(/\D/g,'')" maxlength="4" inputmode="numeric" pattern="\\d*" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <!-- Débito -->
+            <li>
+              <button class="btn w-100 text-start d-flex align-items-center justify-content-between"
+                data-bs-toggle="collapse" data-bs-target="#debitoCollapse" aria-expanded="false"
+                aria-controls="debitoCollapse" style="background: none; border: none; color: #333">
+                <span><i class="bi bi-file-text me-2 text-warning"></i>Cartão
+                  de Débito</span>
+                <i class="bi bi-chevron-down"></i>
+              </button>
+              <div class="collapse mt-2" id="debitoCollapse">
+                <div class="p-3 border rounded" style="background-color: #f1a75a">
+                  <div class="mb-2">
+                    <label class="form-label">Número do Cartão</label>
+                    <input type="text" class="form-control" placeholder="0000 0000 0000 0000"
+                      oninput="this.value=this.value.replace(/\D/g,'')" maxlength="16" inputmode="numeric" pattern="\\d*" />
+                  </div>
+                  <div class="mb-2">
+                    <label class="form-label">Nome no Cartão</label>
+                    <input type="text" class="form-control" placeholder="Nome completo" />
+                  </div>
+                  <div class="mb-2 d-flex gap-2">
+                    <div class="flex-fill">
+                      <label class="form-label">Validade</label>
+                      <input type="text" class="form-control" placeholder="MM/AA" />
+                    </div>
+                    <div class="flex-fill">
+                      <label class="form-label">CVV</label>
+                      <input type="text" class="form-control" placeholder="123"
+                        oninput="this.value=this.value.replace(/\D/g,'')" maxlength="4" inputmode="numeric" pattern="\\d*" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <!-- Pix -->
+            <li>
+              <button class="btn w-100 text-start d-flex align-items-center justify-content-between"
+                data-bs-toggle="collapse" data-bs-target="#pixCollapse" aria-expanded="false"
+                aria-controls="pixCollapse" style="background: none; border: none; color: #333">
+                <span><i class="bi bi-phone me-2 text-warning"></i>Pix (5% de
+                  desconto)</span>
+                <i class="bi bi-chevron-down"></i>
+              </button>
+              <div class="collapse mt-2" id="pixCollapse">
+                <div class="p-3 border rounded text-center" style="background-color: #f1a75a">
+                  <p class="mb-2">
+                    Escaneie o QR Code abaixo para pagamento:
+                  </p>
+                  <div id="pix-qrcode"></div>
+                  <p class="mt-2 mb-0 fw-bold text-success">
+                    Chave Pix: m.marlimonte@gmail.com
+                  </p>
+                </div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-success" id="finalize-purchase">
+          Finalizar Compra
+        </button>
+        <button type="button" class="btn btn-danger" data-bs-dismiss="modal">
+          Fechar
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- FIM Modal do Carrinho -->
+
+
+
+
+
+<br><br>
+
+<!-- Scripts do carrinho: lógica e geração de QR (pix) -->
+<script src="/js/carrinho.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="/js/pix.js"></script>
+<link rel="stylesheet" href="/css/carrinhostyle.css">

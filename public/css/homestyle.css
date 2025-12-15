@@ -1,0 +1,432 @@
+/*
+Arquivo: homestyle.css
+Descrição: Estilos para a página inicial do sistema MDoces_Salgados.
+Cada bloco está documentado para facilitar manutenção e entendimento.
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Zalando+Sans+Expanded:ital,wght@0,200..900;1,200..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+
+/* ===== Estilos Gerais ===== */
+body {
+  background-color: #f8dc6db0 !important;
+  margin: 0;
+  padding-top: 0px;
+  font-family: 'Zalando Sans Expanded', sans-serif;
+}
+
+* {
+  font-size: 20px;
+  font-family: 'Zalando Sans Expanded';
+  box-sizing: border-box;
+}
+
+/* ===== Topo/Navegação ===== */
+.topo {
+  display: flex;
+  flex-wrap: wrap;
+  background-color: #f77423;
+  padding: 10px 0;
+  position: fixed;
+  width: 100%;
+  z-index: 1050;
+  align-items: center;
+}
+
+.logo {
+  flex: 1;
+  margin-left: 20px;
+  min-width: 60px;
+}
+
+/* ===== Menu de Navegação ===== */
+.menu {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 2;
+}
+
+.menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.menu li {
+  position: relative;
+}
+
+.menu a {
+  display: inline-block; /* Limita área clicável ao conteúdo + padding */
+  padding: 8px 12px; /* reduzimos um pouco o padding para diminuir área sensível */
+  color: #ffffff !important;
+  text-decoration: none;
+  text-transform: uppercase;
+  font-weight: 500;
+  border-radius: 8px;
+  transition: background-color 0.18s, color 0.18s, box-shadow 0.18s;
+}
+
+.menu a:hover {
+  color: #CC0000;
+  background-color: #CC0000;
+  box-shadow: 0 2px 8px rgba(204,0,0,0.08);
+}
+
+/* ===== Botão hamburger (visível em telas menores) ===== */
+.nav-toggle{
+  display: none; /* padrão desktop */
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  padding: 8px;
+  margin-right: 16px;
+}
+.nav-toggle .bar{
+  display: block;
+  width: 24px;
+  height: 3px;
+  background: #fff;
+  margin: 4px 0;
+  border-radius: 2px;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+/* Quando o menu estiver aberto, podemos animar as barras (ex: transformar em X) */
+.topo.nav-open .nav-toggle .bar:nth-child(1){ transform: translateY(7px) rotate(45deg); }
+.topo.nav-open .nav-toggle .bar:nth-child(2){ opacity: 0; }
+.topo.nav-open .nav-toggle .bar:nth-child(3){ transform: translateY(-7px) rotate(-45deg); }
+
+/* Estilos de menu quando aberto em mobile */
+.topo .menu {
+  transition: max-height 0.28s ease, opacity 0.28s ease;
+}
+
+
+/* ===== Dropdown do Menu ===== */
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: #f77423 !important;
+  min-width: 160px;
+  z-index: 10;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  border-radius: 12px;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+.dropdown-menu li a {
+  padding: 10px 15px;
+  color: #ffffff;
+  text-transform: uppercase;
+  font-weight: 500;
+  display: block;
+  border-radius: 8px;
+  background-color: transparent;
+}
+
+.dropdown-menu li a:hover {
+  color: #CC0000;
+  background: #CC0000;
+}
+
+.dropdown > a { cursor: pointer; }
+
+/* Removemos a ativação por hover para prevenir aberturas acidentais quando o cursor
+  passa "perto" do menu. O dropdown agora abre somente quando a classe .open é aplicada
+  via JavaScript (ao clicar) ou quando o usuário estiver diretamente sobre o link.
+  Se preferir hover novamente, podemos reativar a regra abaixo. */
+
+/* Classe adicionada via JS para permitir abrir/fechar por clique (útil em touch) */
+.dropdown.open .dropdown-menu {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* Evita que a própria <li> capture cliques acidentais: somente o link e o menu recebem pointer-events. */
+/* .dropdown { pointer-events: none; }
+.dropdown > a, .dropdown .dropdown-menu { pointer-events: auto; } */
+
+/* ===== Carrossel de Imagens ===== */
+.carousel-indicators [data-bs-target] {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: #f77423;
+  border: 2px solid #000000;
+  margin: 0 6px;
+  opacity: 0.7;
+}
+
+.carousel-indicators .active {
+  background-color: #CC0000;
+  opacity: 1;
+  border: 2px solid #CC0000;
+}
+
+.carousel-item {
+  transition: transform 0.8s cubic-bezier(0.4, 0.2, 0.2, 1), opacity 0.8s ease;
+}
+
+/* ===== Seção de Destaque (Frase) ===== */
+.mm-destaque-frase {
+  padding: 30px 20px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  border: 2px solid #f77423;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.mm-mini-titulo {
+  color: #CC0000;
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 5px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.mm-frase-principal {
+  color: #f77423;
+  font-size: 36px;
+  font-weight: 900;
+  margin-bottom: 10px;
+}
+
+.mm-sub-frase {
+  color: #333;
+  font-size: 18px;
+  margin-top: 10px;
+}
+
+.btn{
+  background-color: #CC0000;
+}
+
+/* ===== Cards de Produtos ===== */
+.produtos-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  /* gap: 32px; */
+  /* max-width: 1200px; */
+  margin: 40px auto;
+  padding: 10px;
+}
+
+.card-produto {
+  background: #fff3cd;
+  border: 2px solid #f77423;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(247, 116, 35, 0.10);
+  width: 100%;
+  max-width: 260px;
+  padding: 24px 16px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: box-shadow 0.3s, transform 0.3s;
+}
+
+.card-img {
+  width: 100%;
+  max-width: 180px;
+  height: auto;
+  aspect-ratio: 1/1;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 16px;
+  border: 2px solid #f77423;
+  box-shadow: 0 2px 8px rgba(204,0,0,0.08);
+}
+
+.card-titulo {
+  color: #f77423;
+  font-size: 22px;
+  margin: 8px 0 4px 0;
+  font-weight: bold;
+}
+
+.card-desc {
+  color: #333;
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.card-preco {
+  color: #CC0000;
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+.btn-comprar {
+    background-color: #f77423;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 30px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    transform: translateY(0);
+    margin-top: 10px;
+}
+
+.btn-comprar:hover {
+    background-color: #CC0000;
+    transform: translateY(-2px) scale(1.04);
+    box-shadow: 0 8px 12px rgba(0, 0, 0, 0.3);
+}
+
+.btn-comprar:active {
+    background-color: #a30000;
+    transform: translateY(2px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.card-produto:hover {
+    box-shadow: 0 10px 20px rgba(247, 116, 35, 0.4);
+    transform: translateY(-5px) scale(1.03);
+}
+
+/* ===== Responsividade ===== */
+@media (max-width: 1200px) {
+  .produtos-container {
+    max-width: 100%;
+    gap: 24px;
+  }
+}
+
+@media (max-width: 992px) {
+  .produtos-container {
+    gap: 16px;
+    margin: 20px auto;
+    padding: 5px;
+  }
+  .card-produto {
+    max-width: 100%;
+    padding: 16px 8px;
+  }
+  .card-img {
+    max-width: 120px;
+  }
+  .mm-destaque-frase {
+    padding: 20px 8px;
+    font-size: 90%;
+  }
+  .topo {
+    flex-direction: column;
+    padding: 8px 0;
+    position: static;
+  }
+  .menu ul {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .logo {
+    margin-left: 0;
+    margin-bottom: 8px;
+  }
+}
+
+@media (max-width: 768px) {
+  .produtos-container {
+    gap: 8px;
+    padding: 2px;
+  }
+  .card-produto {
+    padding: 10px 2px;
+    font-size: 90%;
+  }
+  .card-img {
+    max-width: 80px;
+  }
+  .mm-destaque-frase {
+    padding: 10px 2px;
+    font-size: 80%;
+  }
+  .modal-content {
+    padding: 0 2px;
+  }
+  .modal-header, .modal-footer {
+    font-size: 90%;
+    padding: 8px 4px;
+  }
+  .modal-title {
+    font-size: 18px;
+  }
+  .cart-item {
+    font-size: 14px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  .cart-item input.form-control {
+    width: 40px;
+    font-size: 14px;
+  }
+  .footer, .mm-footer {
+    font-size: 90%;
+    padding: 10px 2px;
+  }
+}
+
+@media (max-width: 480px) {
+  .produtos-container {
+    flex-direction: column;
+    gap: 4px;
+    padding: 1px;
+  }
+  .card-produto {
+    padding: 6px 1px;
+    font-size: 80%;
+  }
+  .card-img {
+    max-width: 60px;
+  }
+  .mm-destaque-frase {
+    padding: 4px 1px;
+    font-size: 70%;
+  }
+  .modal-content {
+    padding: 0 1px;
+  }
+  .modal-header, .modal-footer {
+    font-size: 80%;
+    padding: 4px 2px;
+  }
+  .modal-title {
+    font-size: 16px;
+  }
+  .footer, .mm-footer {
+    font-size: 80%;
+    padding: 6px 1px;
+  }
+}
+
+/* ===== Garantir que imagens e textos não estourem o container ===== */
+img, .card-img, .carousel-inner img {
+  max-width: 100%;
+  height: auto;
+}
+
+.container, .mm-destaque-frase, .modal-content, .footer, .mm-footer {
+  width: 100%;
+  box-sizing: border-box;
+}

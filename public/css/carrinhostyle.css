@@ -1,0 +1,356 @@
+/*
+Arquivo: carrinhostyle.css
+Descrição: Estilos para o carrinho de compras do sistema MDoces_Salgados.
+Cada bloco está documentado para facilitar manutenção e entendimento.
+*/
+
+/* Carrinho */
+.carrinho {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 15px;
+}
+
+.carrinho i {
+  color: #ffffff;
+  margin-right: 20px;
+  font-size: 24px;
+  transition: color 0.3s;
+}
+
+.carrinho i:hover {
+  color: #CC0000;
+}
+
+/* Estilos do Carrinho (Bootstrap Compatível) */
+.cart-icon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+
+.cart-icon .cart-count {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background-color: #CC0000;
+  color: white;
+  border-radius: 50%;
+  padding: 4px 8px;
+  font-size: 12px;
+  font-weight: bold;
+  line-height: 1;
+}
+
+
+.modal-content {
+  background-color: #fff8dd;
+  border: 2px solid #f77423;
+  border-radius: 16px;
+}
+
+
+.modal-header {
+  background-color: #f77423;
+  color: white;
+  border-bottom: 1px solid #CC0000;
+}
+
+
+.modal-title {
+  font-family: 'Zalando Sans Expanded';
+  font-weight: 700;
+  font-size: 24px;
+}
+
+
+.modal-body {
+  padding: 1.5rem;
+}
+
+
+/* Estilos para opções de Retirada / Entrega no modal do carrinho */
+.delivery-options {
+  background-color: #fff8f1;
+  border-color: #f77423;
+  color: #333;
+}
+
+.delivery-options h6 {
+  color: #f77423;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.delivery-options .form-check-label {
+  color: #333;
+  cursor: pointer;
+}
+
+.delivery-options .form-check-input {
+  width: 1.1rem;
+  height: 1.1rem;
+  margin-top: 0.15rem;
+  border: 1px solid #f77423;
+}
+
+/* cor do ícone consistente com o tema */
+.delivery-options .bi {
+  color: #f77423;
+}
+
+/* nota pequena */
+#delivery-note {
+  color: #666;
+}
+
+/* Responsividade: reduzir espaçamento em telas pequenas */
+@media (max-width: 576px) {
+  .delivery-options { padding: 12px; }
+  .delivery-options .form-check-label { font-size: 0.95rem; }
+}
+
+/* Estilo para bloco de endereço de entrega */
+#delivery-address {
+  background-color: rgba(241,167,90,0.06);
+  border: 1px dashed rgba(247,116,35,0.18);
+  padding: 10px;
+  border-radius: 8px;
+  margin-top: 10px;
+}
+
+#delivery-address h6 {
+  color: #f77423;
+  font-weight: 700;
+  margin-bottom: 8px;
+  font-size: 0.95rem;
+}
+
+#delivery-address .form-control.form-control-sm {
+  background: #fff;
+  border: 1px solid rgba(247,116,35,0.12);
+  padding: 6px 8px;
+  font-size: 0.9rem;
+}
+
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #f77423;
+  font-family: 'Zalando Sans Expanded';
+  font-size: 16px;
+}
+
+
+.cart-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-grow: 1;
+}
+
+
+.cart-name {
+  flex-grow: 1;
+}
+
+
+
+.cart-price {
+  min-width: 90px;
+  text-align: right;
+}
+
+
+
+
+.cart-item span {
+  color: #333;
+  flex: 1;
+}
+
+
+.cart-item input.form-control {
+  width: 60px;
+  text-align: center;
+  border: 1px solid #f77423;
+  border-radius: 4px;
+  font-size: 16px;
+}
+
+
+.cart-item .btn-danger {
+  background-color: #CC0000;
+  border: none;
+  font-size: 15px;
+  padding: 3px 9px;
+}
+
+
+.cart-item .btn-danger:hover {
+  background-color: #a30000;
+}
+
+
+#cart-total {
+  color: #CC0000;
+  font-size: 20px;
+  font-weight: bold;
+  text-align: left;
+}
+
+
+.payment-methods h6 {
+  color: #f77423;
+  font-weight: 700;
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+
+.payment-methods ul {
+  padding: 0;
+  margin: 0;
+}
+
+
+.payment-methods li {
+  color: #333;
+  font-size: 16px;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+}
+
+
+.payment-methods i {
+  color: #f77423;
+  margin-right: 8px;
+}
+
+
+.cart-empty {
+  color: #333;
+  font-size: 16px;
+  text-align: center;
+}
+
+
+/* Alerta de sucesso para finalização da compra */
+#cart-success {
+  background-color: #d4edda;
+  border: 1px solid #f77423;
+  color: #1a8f37;
+  font-family: 'Zalando Sans Expanded';
+  font-size: 22px;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 10px;
+  padding: 12px 0;
+}
+
+
+/* Botão de finalizar compra */
+#finalize-purchase {
+  background-color: #00c61e;
+  border: none;
+  font-family: 'Zalando Sans Expanded';
+  font-size: 16px;
+  font-weight: bold;
+  transition: background-color 0.2s;
+}
+
+
+/* Hover do botão de finalizar compra */
+#finalize-purchase:hover {
+  background-color: #00760a;
+}
+
+
+/* ====== FORMAS DE PAGAMENTO ====== */
+.payment-methods h6 {
+  font-weight: 700;
+  color: #f77423;
+  margin-bottom: 10px;
+}
+
+/* Botões das formas de pagamento */
+.payment-methods button {
+  background-color: #fff4e6;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  transition: 0.2s ease;
+  font-weight: 500;
+  padding: 10px 14px;
+  margin-bottom: 8px;
+}
+
+.payment-methods button:hover {
+  background-color: #ffe9d1;
+  border-color: #f77423;
+  color: #f77423;
+}
+
+/* Ícones dentro dos botões */
+.payment-methods button i {
+  transition: transform 0.3s ease;
+}
+
+/* Faz a setinha girar quando abre */
+.payment-methods button[aria-expanded="true"] i.bi-chevron-down {
+  transform: rotate(180deg);
+}
+
+/* Blocos internos (collapse) */
+.payment-methods .collapse .border {
+  border-color: #f77423 !important;
+  background-color: #f1a75a !important; /* mais escuro */
+  color: #333;
+  padding: 15px; /* mais espaçamento */
+}
+
+/* Inputs dentro do bloco */
+.payment-methods .form-control {
+  border-radius: 10px;
+  border: 1.5px solid #f1a85a;
+  padding: 12px; /* campos maiores */
+  font-size: 16px;
+  width: 100%;
+}
+
+.payment-methods .form-control:focus {
+  border-color: #f77423;
+  box-shadow: 0 0 5px rgba(247, 116, 35, 0.3);
+}
+
+/* Texto do Pix */
+.payment-methods .text-success {
+  color: #1a8f37 !important;
+}
+
+/* Bloco Pix dentro do modal de pagamento */
+.payment-methods #pixCollapse .border {
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+  text-align: center;
+}
+
+.payment-methods #pixCollapse img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+.payment-methods #pixCollapse p {
+  word-break: break-word;
+}

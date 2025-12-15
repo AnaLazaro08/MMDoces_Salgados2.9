@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Controle financeiro</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href='https://unpkg.com/boxicons@2.1.2/css/boxicons.min.css' rel='stylesheet'>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="/css/financaStyle.css">
+</head>
+
+<body>
+ <%- include('partials/topo') %>
+
+    <%- include('partials/modalCarrinho') %>
+
+
+<br><br>
+      <!-- Tabela de financa -->
+       <div class="table-custom">
+      <main>
+        <div class="resume">
+          <div>
+            Entradas: R$
+            <span class="incomes">0.00</span>
+          </div>
+          <div>
+            Saídas: R$
+            <span class="expenses">0.00</span>
+          </div>
+          <div>
+            Total: R$
+            <span class="total">0.00</span>
+          </div>
+        </div>
+        <div class="newItem">
+          <div class="divDesc">
+            <label for="desc">Descrição</label>
+            <input type="text" id="desc" />
+          </div>
+          <div class="divAmount">
+            <label for="amount">Valor</label>
+            <input type="number" id="amount" />
+          </div>
+          <div class="divType">
+            <label for="type">Tipo</label>
+            <select id="type">
+              <option>Entrada</option>
+              <option>Saída</option>
+            </select>
+          </div>
+          <button id="btnNew">Incluir</button>
+          <button id="btnPDF">Gerar PDF</button>
+        </div>
+        <div class="legend">
+          <span><i class='bx bxs-chevron-up-circle'></i> Entrada</span>
+          <span><i class='bx bxs-chevron-down-circle'></i>Saída</span>
+        </div>
+        <div class="divTable">
+          <table>
+            <thead>
+              <tr>
+                <th class="text-center">Descrição</th>
+                <th class="text-center">Valor</th>
+                <th class="text-center">Tipo</th>
+                <th class="text-center">Ação</th>
+              </tr>
+            </thead>
+            <tbody>
+            </tbody>
+          </table>
+      </main>
+      </div>
+</body>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+      <script src="/js/financa.js"></script>
+
+</html>

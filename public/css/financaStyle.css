@@ -1,0 +1,296 @@
+/*
+Arquivo: financaStyle.css
+Descrição: Estilos para a página de controle financeiro do sistema MDoces_Salgados.
+Cada bloco está documentado para facilitar manutenção e entendimento.
+*/
+
+/* --- Bloco de estilo para o resumo financeiro --- */
+.resume {
+  display: flex;
+  padding: 10px 0;
+  gap: 40px;
+  width: 100%;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 8px; /* margem menor para aproximar da tabela */
+}
+
+.resume > div {
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0px 0px 5px #ccc;
+  border-radius: 10px;
+  padding: 10px;
+  width: 200px;
+}
+
+/* --- Bloco de estilo para a nova entrada financeira --- */
+.newItem {
+  display: flex;
+  gap: 10px;
+  align-items: end;
+  width: 100%;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 32px;
+}
+
+/* --- Bloco de estilo para as descrições, tipos e valores --- */
+.divDesc, .divType, .divAmount {
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- Bloco de estilo para inputs e selects --- */
+input, select {
+  padding: 5px;
+}
+
+/* --- Bloco de estilo para a tabela de finanças --- */
+.divTable {
+  width: 100%;
+  max-width: 1000px;
+  display: flex;
+  justify-content: center;
+  margin: 0 auto;
+}
+
+table {
+  width: 98%;
+  max-width: 1000px;
+  padding: 20px 0;
+  border-radius: 5px;
+  margin: 0 auto;
+  border-collapse: separate; /* necessário para controlar border-spacing */
+  border-spacing: 0;         /* elimina o espaço entre th/td para o cabeçalho ficar contínuo */
+  overflow: hidden;          /* permite que o border-radius do table "corte" o thead/td */
+}
+
+/* --- Bloco de estilo para cabeçalhos de tabela --- */
+thead {
+  background: linear-gradient(90deg, #FFD31A 0%, #FF9900 100%);
+}
+
+th {
+  background: transparent;
+  font-weight: 600;
+  color: #000000;
+}
+
+
+/* --- Bloco de estilo para ícones --- */
+i {
+  font-size: 25px;
+}
+
+/* --- Bloco de estilo para ícones de seta --- */
+.bxs-chevron-down-circle {
+  color: #D83121;
+}
+
+/* --- Bloco de estilo para a coluna de ações --- */
+.columnAction {
+  width: 40px;
+  text-align: center;
+}
+
+.columnAction > button {
+  background: transparent;
+  border: none;
+}
+
+/* --- Bloco de estilo para a coluna de valores --- */
+.columnAmount {
+  width: 30%;
+}
+
+/* --- Bloco de estilo para a coluna de tipos --- */
+.columnType {
+  width: 80px;
+  text-align: center;
+}
+
+/* --- Estilo aprimorado para interface e botões --- */
+/* body {
+  background: linear-gradient(135deg, #FFD31A 0%, #FF9933 100%);
+} */
+
+/* edita a primeira parte, estiliza as informações de cima */
+.resume > div {
+  background: #fff3e0;
+  box-shadow: 0px 2px 8px #FFD31A;
+  border: 1px solid #FF9933;
+  transition: transform 0.2s;
+}
+.resume > div:hover {
+  transform: scale(1.05);
+  border-color: #FF6600;
+  box-shadow: 0px 4px 16px #FF9900;
+}
+
+
+
+
+
+
+/* --- Estilo para botões de nova entrada e ações --- */
+.newItem > button, .columnAction > button {
+  background: linear-gradient(90deg, #FF6600 60%, #FFD31A 100%);
+  color: #fff;
+  border: none;
+  padding: 0 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  height: 38px;
+  font-weight: 600;
+  font-size: 1rem;
+  box-shadow: 0 2px 8px #FF9933;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.newItem > button:hover, .columnAction > button:hover {
+  background: linear-gradient(90deg, #CC0000 60%, #f77423 100%);
+  transform: scale(1.08);
+}
+
+/* --- Estilo para inputs e selects (aprimorado) --- */
+input, select {
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #FF9933;
+  font-size: 1rem;
+  margin-top: 4px;
+  transition: border 0.2s;
+}
+
+
+/* --- Estilo para tabela (aprimorado) --- */
+table {
+  background-color: #fff3e0;
+  box-shadow: 0px 2px 8px #FFD31A;
+  border-radius: 8px;
+  padding: 16px 12px;
+  border-collapse: separate ;
+  border-radius: 12px;
+}
+
+
+/* --- Estilo para células de tabela --- */
+th, td {
+  padding: 12px 8px;
+  font-size: 1rem;
+}
+
+/* --- Estilo para células de tabela (aprimorado) --- */
+td {
+  color: #000000;
+}
+
+/* --- Estilo para ícones de seta (aprimorado) --- */
+.bxs-chevron-up-circle {
+  color: #20b303;
+  font-size: 28px;
+}
+.bxs-chevron-down-circle {
+  color: #CC0000;
+  font-size: 28px;
+}
+
+/* --- Estilo para ícones de ações --- */
+.columnAction > button > i {
+  font-size: 22px;
+  color: #CC0000;
+  transition: color 0.2s;
+}
+.columnAction > button:hover > i {
+  color: #FF6600;
+}
+
+/* --- Responsividade --- */
+@media (max-width: 600px) {
+  main {
+    padding: 10px 2px;
+    margin-top: 10px;
+  }
+  .resume > div, .newItem {
+    width: 100%;
+    min-width: 0;
+  }
+  table {
+    font-size: 0.9rem;
+  }
+}
+
+/* --- Bloco de estilo para legendas de setas --- */
+.legend {
+  display: flex;
+  gap: 24px;
+  justify-content: flex-end;
+  width: 1450px;
+  margin-bottom: 4px; /* margem menor para aproximar da tabela */
+  font-size: 1rem;
+  color: #CC0000;
+  align-items: center;
+}
+.legend i.bxs-chevron-up-circle {
+  color: #20b303;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+.legend i.bxs-chevron-down-circle {
+  color: #CC0000;
+  margin-right: 6px; 
+  vertical-align: middle;
+}
+
+
+
+/* Tabela esticada */
+.table-custom {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 1rem;
+    /* background: #fff8f0; */
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.table-custom thead {
+    background: linear-gradient(90deg, #FFD31A 0%, #f77423 100%);
+}
+
+.table-custom thead th {
+    background: transparent;
+    color: #000;
+    font-weight: 600;
+    padding: 16px 12px;
+    text-align: left;
+    font-size: 1.05rem;
+}
+
+.table-custom tbody td {
+    padding: 16px 12px;
+    border-bottom: 1px solid #ffe0b3;
+    vertical-align: middle;
+}
+
+/* Separadores verticais entre colunas */
+.table-custom thead th:not(:last-child),
+.table-custom tbody td:not(:last-child) {
+    border-right: 1px solid rgba(0, 0, 0, 0.712);
+}
+
+.table-custom thead th:not(:last-child) {
+    border-right: 1px solid rgba(0, 0, 0, 0.719);
+}
+
+.table-custom tbody tr:hover {
+    background-color: #fff3e0;
+    transition: background 0.2s;
+}
+
+.table-custom tbody tr:last-child td {
+    border-bottom: none;
+}
+

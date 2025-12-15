@@ -1,0 +1,71 @@
+<link rel="stylesheet" href="/css/homestyle.css"> 
+  <!-- Topo: contém logo, menu principal (links) e ícones de usuário/carrinho -->
+  <div class="topo">
+      <div class="logo">
+        <img src="/img/LogoMM.png" alt="logo da marca" width="60px" />
+      </div>
+
+      <!-- Botão hamburger (aparece em telas menores) -->
+      <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menu" aria-expanded="false">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+
+      <!-- Menu Dropdown: links principais e submenu de categorias -->
+      <nav class="menu">
+        <ul>
+          <li><a href="/">Início</a></li>
+          <li class="dropdown">
+            <a href="">Produtos   <i class="bi bi-caret-down-fill"></i></a>
+            <ul class="dropdown-menu">
+              <li><a href="/bolos">Bolos</a></li>
+              <li><a href="/salgados">Salgados</a></li>
+              <li><a href="/kitfesta">Kit-Festa</a></li>
+              <li><a href="/diversos">Diversos</a></li>
+            </ul>
+          </li>
+          <li><a href="/contatos">Contato</a></li>
+        </ul>
+      </nav>
+
+      
+
+      <!-- Ícones à direita: relatório (admin), perfil e carrinho -->
+      <div class="carrinho">
+        <% if(nivel=='admin' ) { %>
+            <a href="/admin/pedidos"><i class="bi bi-bag-check"></i></a>
+            <a href="/relatorios"><i class="bi bi-file-earmark-text"></i></a>
+        <% } %>
+        <a href="<%= (nivel == '') ? '/login' : '/perfil' %>"><i class="bi bi-person"></i></a>
+        <div id="open-cart-btn" class="cart-icon">
+          <i class="bi bi-cart2"></i>
+          <span class="cart-count" id="cart-count">0</span>
+        </div>
+      </div>
+    </div>
+    <script>
+      // Script: controla dropdowns por clique e toggle do menu em mobile
+      // (não altera comportamento dos elementos, apenas gerencia classes)
+      (function(){
+        // Único listener para controlar abertura/fechamento do dropdown
+        document.addEventListener('click', function(e){
+          const dropdownLink = e.target.closest('.dropdown > a');
+
+          if (dropdownLink) {
+            // Clique no link do dropdown → alterna apenas esse dropdown
+            e.preventDefault();
+            const parent = dropdownLink.parentElement;
+            // fecha outros
+            document.querySelectorAll('.dropdown.open').forEach(d => { if (d !== parent) d.classList.remove('open'); });
+            parent.classList.toggle('open');
+            return;
+          }
+
+          // Clique em qualquer outro lugar → fecha todos os dropdowns abertos
+          if (!e.target.closest('.dropdown')) {
+            document.querySelectorAll('.dropdown.open').forEach(d => d.classList.remove('open'));
+          }
+        });
+      })();
+    </script>

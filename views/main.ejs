@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="/css/homestyle.css" />
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet" />
+  <link href='https://unpkg.com/boxicons@2.1.2/css/boxicons.min.css' rel='stylesheet'>
+  <title>M.M Doces & Salgados</title>
+</head>
+<body>
+
+  <!-- Inclui topo (logo, menu e ícones) -->
+  <%- include('partials/topo') %>
+
+  <!-- Inclui modal do carrinho (janelas de pagamento) -->
+    <%- include('partials/modalCarrinho') %>
+
+      <!-- Carrossel: imagens rotativas na página inicial -->
+      <div id="meuCarrossel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3500">
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <img src="/img/1.png" class="d-block w-100 img-fluid" alt="Imagem 1" data-bs-interval="3500" />
+          </div>
+          <div class="carousel-item">
+            <img src="img/2.png" class="d-block w-100 img-fluid" alt="Imagem 2" data-bs-interval="3500" />
+          </div>
+          <div class="carousel-item">
+            <img src="/img/3.png" class="d-block w-100 img-fluid" alt="Imagem 3" data-bs-interval="3500" />
+          </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#meuCarrossel" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon"></span>
+          <span class="visually-hidden">Anterior</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#meuCarrossel" data-bs-slide="next">
+          <span class="carousel-control-next-icon"></span>
+          <span class="visually-hidden">Próximo</span>
+        </button>
+      </div>
+      <!-- FIM Carrossel -->
+
+      <div class="container my-5 mm-destaque-frase">
+        <h2 class="text-center mm-mini-titulo">Sua Confeitaria Online</h2>
+        <h1 class="text-center mm-frase-principal">
+          Segurança e Praticidade na Sua Compra
+        </h1>
+        <p class="text-center mm-sub-frase">
+          Garantimos a qualidade do pedido do clique até a entrega na sua casa.
+        </p>
+      </div>
+
+      <!-- Produtos responsivos: cards com botão de compra (usa /js/carrinho.js) -->
+      <div class="container">
+        <div class="row produtos-container gx-4 gy-5 justify-content-center">
+
+          <div class="col-12 col-sm-6 col-md-4 col-lg-3 mb-4">
+            <div class="card-produto h-100 d-flex flex-column align-items-center">
+              <img src="/img/ConeRecheado.jpg" alt="Cone recheado" class="card-img img-fluid" />
+              <h3 class="card-titulo">Cone recheado</h3>
+              <p class="card-desc">Cone recheado com brigadeiro</p>
+              <span class="card-preco">R$ 15,00</span>
+              <button class="btn-comprar" data-id="16" data-name="Cone recheado" data-price="15.00">
+                Comprar
+              </button>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6 col-md-4 col-lg-3 mb-4">
+            <div class="card-produto h-100 d-flex flex-column align-items-center">
+              <img src="/img/MiniChurros.jpg" alt="Mini Churros" class="card-img img-fluid" />
+              <h3 class="card-titulo">Mini Churros</h3>
+              <p class="card-desc">Mini churros com açucar e canela</p>
+              <span class="card-preco">R$ 4,00</span>
+              <button class="btn-comprar" data-id="17"  data-name="Mini Churros" data-price="4.00">Comprar</button>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6 col-md-4 col-lg-3 mb-4">
+            <div class="card-produto h-100 d-flex flex-column align-items-center">
+              <img src="/img/CopoFelicidade.jpg" alt="Copo da Felicidade" class="card-img img-fluid" />
+              <h3 class="card-titulo">Copo da Felicidade</h3>
+              <p class="card-desc">Sobremesa gelada com camadas de doce.</p>
+              <span class="card-preco">R$ 12,00</span>
+              <button class="btn-comprar" data-id="18" data-name="Copo da Felicidade" data-price="12.00">Comprar</button>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6 col-md-4 col-lg-3 mb-4">
+            <div class="card-produto h-100 d-flex flex-column align-items-center">
+              <img src="/img/BoloDePote.jpg" alt="Bolo de Pote" class="card-img img-fluid" />
+              <h3 class="card-titulo">Bolo de Pote</h3>
+              <p class="card-desc">Bolo de pote com recheio cremoso.</p>
+              <span class="card-preco">R$ 10,00</span>
+              <button class="btn-comprar" data-id="19" data-name="Bolo de Pote" data-price="10.00">
+                Comprar
+              </button>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6 col-md-4 col-lg-3 mb-4">
+            <div class="card-produto h-100 d-flex flex-column align-items-center">
+              <img src="/img/MorangoDoNordeste.jpg" alt="Morango do nordeste" class="card-img img-fluid" />
+              <h3 class="card-titulo">Morango do Nordeste</h3>
+              <p class="card-desc">
+                Morango com casca de chocolate e brigadeiro de ninho.
+              </p>
+              <span class="card-preco">R$ 10,00</span>
+              <button class="btn-comprar" data-id="20" data-name="Morango do Nordeste" data-price="10.00">
+                Comprar
+              </button>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6 col-md-4 col-lg-3 mb-4">
+            <div class="card-produto h-100 d-flex flex-column align-items-center">
+              <img src="/img/Quiche.jpg" alt="Quiche" class="card-img img-fluid" />
+              <h3 class="card-titulo">Quiche</h3>
+              <p class="card-desc">
+                Torta salgada com recheio cremoso de ovos e creme, geralmente com
+                queijo, legumes ou carnes.
+              </p>
+              <span class="card-preco">R$ 4,00</span>
+              <button class="btn-comprar" data-id="21" data-name="Quiche cremoso" data-price="4.00">
+                Comprar
+              </button>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6 col-md-4 col-lg-3 mb-4">
+            <div class="card-produto h-100 d-flex flex-column align-items-center">
+              <img src="/img/MiniHamburguer.jpg" alt="Mini Hamburuer" class="card-img img-fluid" />
+              <h3 class="card-titulo">Mini Hamburguer</h3>
+              <p class="card-desc">Mini Hamburguer tradicional.</p>
+              <span class="card-preco">R$ 5,00</span>
+              <button class="btn-comprar" data-id="22" data-name="Mini Hamburguer" data-price="5.00">
+                Comprar
+              </button>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6 col-md-4 col-lg-3 mb-4">
+            <div class="card-produto h-100 d-flex flex-column align-items-center">
+              <img src="/img/SurpresaDeUva.jpg" alt="Surpresa de Uva" class="card-img img-fluid" />
+              <h3 class="card-titulo">Surpresa de Uva</h3>
+              <p class="card-desc">Taça recheada com uva e brigadeiro branco.</p>
+              <span class="card-preco">R$ 20,00</span>
+              <button class="btn-comprar" data-id="23" data-name="Surpresa de Uva" data-price="20.00">
+                Comprar
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- FIM Produtos responsivos -->
+
+      <!-- Footer: inclui informações de contato e links -->
+      <%- include('partials/footer') %>
+
+        <!-- Bootstrap JS -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+          crossorigin="anonymous"></script>
+
+        <!-- Script carrinho JS -->
+        <script src="/js/carrinho.js"></script>
+
+</body>
+
+</html>
